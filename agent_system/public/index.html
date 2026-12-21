@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIA Zentrale | Schnittstellentest</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="mark">A</span>
+      <div><strong>AIA Zentrale</strong><small>Isolierter Schnittstellentest</small></div>
+    </div>
+    <span class="pill">DEMO · keine Live-Verbindung</span>
+  </header>
+  <main>
+    <section id="login" class="panel login">
+      <h1>Anmelden</h1>
+      <p>Gib einen beim Start erzeugten Zugangscode ein.</p>
+      <form id="loginForm">
+        <label for="key">Demo-Zugangscode</label>
+        <input id="key" type="password" autocomplete="off" required>
+        <button type="submit">Verbinden</button>
+      </form>
+    </section>
+    <div id="workspace" hidden>
+      <aside>
+        <p id="identity"></p>
+        <nav id="nav" aria-label="Module"></nav>
+        <button id="logout" class="secondary" type="button">Abmelden</button>
+      </aside>
+      <article>
+        <div class="hero">
+          <small>BUTLER · TESTSTEUERUNG</small>
+          <h1 id="heading"></h1>
+          <p id="mode"></p>
+        </div>
+        <section class="panel">
+          <h2>Moduldaten</h2>
+          <ul id="records"></ul>
+        </section>
+        <section class="panel">
+          <h2>Butler-Auftrag</h2>
+          <p>Nur fest definierte Testaufträge. Externe Aktionen bleiben gesperrt.</p>
+          <form id="runForm">
+            <label for="kind">Auftrag auswählen</label>
+            <select id="kind">
+              <option value="system.snapshot">Systembestand prüfen</option>
+              <option value="task.check">Aufgabenbestand prüfen</option>
+              <option value="mail.send">Mailversand anfragen (gesperrt)</option>
+              <option value="application.submit">Bewerbung anfragen (gesperrt)</option>
+            </select>
+            <button id="run" type="submit">Auftrag ausführen</button>
+          </form>
+          <p id="readonly" hidden>Nur Leseberechtigung.</p>
+        </section>
+        <section class="panel">
+          <h2>Auftragsprotokoll</h2>
+          <div id="jobs"></div>
+        </section>
+      </article>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
